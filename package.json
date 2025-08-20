@@ -1,0 +1,67 @@
+{
+  "name": "vscode-csv-table",
+  "displayName": "CSV Table Viewer",
+  "description": "以表格形式在 Webview 中查看 CSV 文件",
+  "version": "0.0.1",
+  "publisher": "local",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/local/vscode-csv-table"
+  },
+  "engines": {
+    "vscode": "^1.99.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onCommand:csvTable.open",
+    "onLanguage:csv"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "csvTable.open",
+        "title": "Open CSV as Table",
+        "category": "CSV"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "csvTable.open",
+          "when": "resourceLangId == csv",
+          "group": "navigation@10"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "csvTable.open",
+          "when": "resourceExtname == .csv",
+          "group": "navigation@10"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "csvTable.open",
+          "when": "true"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.123",
+    "@types/vscode": "^1.99.0",
+    "typescript": "^5.9.2"
+  },
+  "keywords": [],
+  "author": ""
+}
+
